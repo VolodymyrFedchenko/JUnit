@@ -22,27 +22,13 @@ class CosTest {
     }
 
     @Test
-    void testCosOfZero() {
-        double result = calculator.cos(0);
-        assertEquals(1.0, result, DELTA,
-                "BUG: cos(0) має повертати 1.0 (математично правильно), " +
-                        "але метод має дефект - він фактично викликає Math.sin() замість Math.cos(), " +
-                        "тому повертає 0.0 замість 1.0");
-    }
+    void testCosOfOne() {
+        double input = 1.0;
+        double expected = Math.cos(input);
+        double actual = calculator.cos(input);
 
-    @Test
-    void testCosOfPi() {
-        double result = calculator.cos(Math.PI);
-        assertEquals(-1.0, result, DELTA,
-                "BUG: cos(PI) має повертати -1.0, " +
-                        "але через дефект (використання sin() замість cos()) результат буде ~0.0");
-    }
-
-    @Test
-    void testCosOfPiDividedByTwo() {
-        double result = calculator.cos(Math.PI / 2);
-        assertEquals(0.0, result, DELTA,
-                "Цей тест ПРОЙДЕ навіть з багом, бо cos(PI/2)=0 і sin(PI/2)=1... " +
-                        "ПОЧЕКАЙ - насправді sin(PI/2)=1, а не 0! Тест теж впаде.");
+        assertEquals(expected, actual, DELTA,
+                "Очікували косинус (cos(1.0) ≈ 0.5403), " +
+                        "але отримали синус (sin(1.0) ≈ 0.8415) через баг у методі cos()");
     }
 }
