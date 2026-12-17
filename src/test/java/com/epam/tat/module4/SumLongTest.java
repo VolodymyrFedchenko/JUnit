@@ -2,7 +2,8 @@ package com.epam.tat.module4;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -20,21 +21,14 @@ class SumLongTest {
         calculator = null;
     }
 
-    @Test
-    void testSumOfTwoPositiveNumbers() {
-        long result = calculator.sum(2L, 3L);
-        assertEquals(5L, result);
-    }
-
-    @Test
-    void testSumOfPositiveAndNegative() {
-        long result = calculator.sum(5L, -3L);
-        assertEquals(2L, result);
-    }
-
-    @Test
-    void testSumWithZero() {
-        long result = calculator.sum(0L, 0L);
-        assertEquals(0L, result);
+    @ParameterizedTest
+    @CsvSource({
+            "2, 3, 5",
+            "5, -3, 2",
+            "0, 0, 0",
+            "-5, -3, -8"
+    })
+    void sumLong(long a, long b, long expected) {
+        assertEquals(expected, calculator.sum(a, b));
     }
 }
