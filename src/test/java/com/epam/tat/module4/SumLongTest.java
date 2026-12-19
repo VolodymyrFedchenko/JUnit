@@ -7,7 +7,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class SumLongTest {
+class SubLongTest {
 
     private Calculator calculator;
 
@@ -23,12 +23,13 @@ class SumLongTest {
 
     @ParameterizedTest
     @CsvSource({
-            "2, 3, 5",
-            "5, -3, 2",
+            "5, 3, 2",
+            "10, 20, -10",
             "0, 0, 0",
-            "-5, -3, -8"
+            "-5, -3, -2"
     })
-    void sumLong(long a, long b, long expected) {
-        assertEquals(expected, calculator.sum(a, b));
+    void subLong(long a, long b, long expected) {
+        assertEquals(expected, calculator.sub(a, b),
+                () -> "sub(" + a + ", " + b + ") should equal " + expected);
     }
 }
