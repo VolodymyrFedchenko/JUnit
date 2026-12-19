@@ -7,7 +7,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class SumDoubleTest {
+class SubDoubleTest {
 
     private Calculator calculator;
     private static final double DELTA = 0.0001;
@@ -24,12 +24,12 @@ class SumDoubleTest {
 
     @ParameterizedTest
     @CsvSource({
-            "2.5, 3.5, 6.0",
-            "5.5, -3.5, 2.0",
-            "0.0, 0.0, 0.0",
-            "0.1, 0.2, 0.3"
+            "5.5, 3.5, 2.0",
+            "10.0, 20.0, -10.0",
+            "0.0, 0.0, 0.0"
     })
-    void sumDouble(double a, double b, double expected) {
-        assertEquals(expected, calculator.sum(a, b), DELTA);
+    void subDouble(double a, double b, double expected) {
+        assertEquals(expected, calculator.sub(a, b), DELTA,
+                () -> "sub(" + a + ", " + b + ") should equal " + expected);
     }
 }
