@@ -7,7 +7,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class PowTest {
+class   PowTest {
 
     private Calculator calculator;
     private static final double DELTA = 0.0001;
