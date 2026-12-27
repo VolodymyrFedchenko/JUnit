@@ -9,8 +9,10 @@ Created as part of "[Specialization] Automated testing in Java" course.
 - JUnit 5 (Jupiter) 5.11.0
 
 ## Project Structure
+```
+
 src/test/java/com/epam/tat/module4/
-├── SumLongTest.java
+├── SumLongTest.java 
 ├── SumDoubleTest.java
 ├── SubLongTest.java
 ├── SubDoubleTest.java
@@ -27,7 +29,7 @@ src/test/java/com/epam/tat/module4/
 ├── IsPositiveTest.java
 ├── IsNegativeTest.java
 └── ParallelExecutionTest.java
-
+```
 ## How to Run Tests
 
 ```bash
